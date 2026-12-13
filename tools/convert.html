@@ -1,0 +1,28 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Image convert · opentools</title><link rel="stylesheet" href="../style.css"></head><body><div class="wrap">
+<div class="top"><a href="../">← opentools</a><span>runs in your browser</span></div>
+<h1>Image convert</h1>
+<p class="lead">Change format, shrink file size, resize. Re-encoding also strips location and camera metadata.</p>
+<div class="panel">
+ <div class="bar">
+  <label>Format <select id="fmt"><option value="image/webp">WebP</option><option value="image/jpeg">JPG</option><option value="image/png">PNG</option></select></label>
+  <label>Quality <input id="q" type="range" min="10" max="100" value="80"></label>
+  <label>Max width px <input id="w" type="text" inputmode="numeric" placeholder="original" style="width:110px"></label>
+ </div>
+ <label class="drop" id="drop" style="display:block">Drop images here or click to choose<input id="file" type="file" accept="image/*" multiple hidden></label>
+ <div id="out" class="grid" style="margin-top:14px"></div>
+</div></div>
+<script>
+const $=i=>document.getElementById(i),ext={'image/webp':'webp','image/jpeg':'jpg','image/png':'png'};
+const kb=n=>n>1e6?(n/1e6).toFixed(2)+' MB':Math.round(n/1e3)+' KB';
+async function run(files){$('out').replaceChildren();
+ for(const f of files){if(!f.type.startsWith('image/'))continue;
+  const bm=await createImageBitmap(f),mw=+$('w').value||bm.width,s=Math.min(1,mw/bm.width),c=document.createElement('canvas');
+  c.width=Math.round(bm.width*s);c.height=Math.round(bm.height*s);const x=c.getContext('2d');
+  if($('fmt').value=='image/jpeg'){x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height)}x.drawImage(bm,0,0,c.width,c.height);
+  const b=await new Promise(r=>c.toBlob(r,$('fmt').value,$('q').value/100)),a=document.createElement('a');
+  a.className='btn';a.href=URL.createObjectURL(b);a.download=f.name.replace(/\.[^.]+$/,'')+'.'+ext[$('fmt').value];
+  a.textContent=`${a.download}: ${kb(f.size)} → ${kb(b.size)}`;$('out').append(a)}}
+$('file').onchange=e=>run(e.target.files);
+const d=$('drop');d.ondragover=e=>{e.preventDefault();d.classList.add('over')};d.ondragleave=()=>d.classList.remove('over');
+d.ondrop=e=>{e.preventDefault();d.classList.remove('over');run(e.dataTransfer.files)};
+</script></body></html>

@@ -1,0 +1,55 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Remove background · opentools</title><link rel="stylesheet" href="../style.css"></head><body><div class="wrap">
+<div class="top"><a href="../">← opentools</a><span>runs in your browser</span></div>
+<h1>Remove background</h1>
+<p class="lead">Drop an image. Auto-cut it, then paint away what's left or paint back what was lost.</p>
+<label class="drop" id="drop" style="display:block">Drop an image here or click to choose<input id="file" type="file" accept="image/*" hidden></label>
+<div id="ed" hidden>
+ <div class="panel bar" style="margin-top:14px">
+  <button id="auto" class="go">Auto remove</button>
+  <button id="mErase" class="on">Erase</button>
+  <button id="mRestore">Restore</button>
+  <button id="mWand">Magic wand</button>
+  <label>Brush <input id="size" type="range" min="2" max="150" value="30"></label>
+  <label>Wand tolerance <input id="tol" type="range" min="1" max="120" value="30"></label>
+  <label><input id="inv" type="checkbox"> Wand restores</label>
+  <button id="undo">Undo</button>
+  <button id="save" class="go">Download PNG</button>
+ </div>
+ <div class="checker"><canvas id="cv"></canvas></div>
+ <p class="msg" id="msg" role="status"></p>
+</div></div>
+<script type="module">
+const $=i=>document.getElementById(i),cv=$('cv'),ctx=cv.getContext('2d',{willReadFrequently:true}),msg=$('msg');
+let orig,origData,mode='erase',blob,undo=[],down=false,last;
+const say=(t,e)=>{msg.textContent=t;msg.className='msg'+(e?' err':'')};
+const load=async b=>{blob=b;const bm=await createImageBitmap(b);cv.width=bm.width;cv.height=bm.height;
+ orig=document.createElement('canvas');orig.width=bm.width;orig.height=bm.height;orig.getContext('2d').drawImage(bm,0,0);
+ origData=orig.getContext('2d').getImageData(0,0,bm.width,bm.height);ctx.clearRect(0,0,cv.width,cv.height);ctx.drawImage(bm,0,0);undo=[];$('ed').hidden=false;say('')};
+const pick=f=>f&&f.type.startsWith('image/')?load(f):say('That is not an image file.',1);
+$('file').onchange=e=>pick(e.target.files[0]);
+const d=$('drop');d.ondragover=e=>{e.preventDefault();d.classList.add('over')};d.ondragleave=()=>d.classList.remove('over');
+d.ondrop=e=>{e.preventDefault();d.classList.remove('over');pick(e.dataTransfer.files[0])};
+const modes={mErase:'erase',mRestore:'restore',mWand:'wand'};
+for(const id in modes)$(id).onclick=()=>{mode=modes[id];for(const j in modes)$(j).classList.toggle('on',j==id)};
+const snap=()=>{undo.push(ctx.getImageData(0,0,cv.width,cv.height));if(undo.length>25)undo.shift()};
+$('undo').onclick=()=>{const s=undo.pop();s&&ctx.putImageData(s,0,0)};
+const pos=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height]};
+function dab(x,y){const r=$('size').value/2*(cv.width/cv.getBoundingClientRect().width);ctx.save();ctx.beginPath();ctx.arc(x,y,r,0,7);
+ if(mode=='erase'){ctx.globalCompositeOperation='destination-out';ctx.fill()}else{ctx.clip();ctx.clearRect(x-r,y-r,2*r,2*r);ctx.drawImage(orig,0,0)}ctx.restore()}
+function stroke(a,b){const st=Math.max(1,$('size').value/6),n=Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/st);for(let i=1;i<=n;i++)dab(a[0]+(b[0]-a[0])*i/n,a[1]+(b[1]-a[1])*i/n)}
+function wand(sx,sy){const w=cv.width,h=cv.height,im=ctx.getImageData(0,0,w,h),o=origData.data,p=im.data,t=$('tol').value,restore=$('inv').checked;
+ sx|=0;sy|=0;const si=(sy*w+sx)*4,R=o[si],G=o[si+1],B=o[si+2],seen=new Uint8Array(w*h),st=[sy*w+sx];seen[st[0]]=1;
+ while(st.length){const k=st.pop(),i=k*4;if(Math.abs(o[i]-R)+Math.abs(o[i+1]-G)+Math.abs(o[i+2]-B)>t*3)continue;
+  if(restore){p[i]=o[i];p[i+1]=o[i+1];p[i+2]=o[i+2];p[i+3]=o[i+3]}else p[i+3]=0;
+  const x=k%w;if(x>0&&!seen[k-1]){seen[k-1]=1;st.push(k-1)}if(x<w-1&&!seen[k+1]){seen[k+1]=1;st.push(k+1)}
+  if(k>=w&&!seen[k-w]){seen[k-w]=1;st.push(k-w)}if(k<w*(h-1)&&!seen[k+w]){seen[k+w]=1;st.push(k+w)}}
+ ctx.putImageData(im,0,0)}
+cv.onpointerdown=e=>{snap();const p=pos(e);if(mode=='wand'){wand(...p);return}down=true;cv.setPointerCapture(e.pointerId);last=p;dab(...p)};
+cv.onpointermove=e=>{if(!down)return;const p=pos(e);stroke(last,p);last=p};
+cv.onpointerup=()=>down=false;
+$('auto').onclick=async()=>{const b=$('auto');b.disabled=true;say('Loading the cut-out model (about 40 MB the first time)…');
+ try{const {removeBackground}=await import('https://esm.sh/@imgly/background-removal@1.5.5');
+  const out=await removeBackground(blob);snap();const bm=await createImageBitmap(out);ctx.clearRect(0,0,cv.width,cv.height);ctx.drawImage(bm,0,0,cv.width,cv.height);say('Done. Fix the edges with the brushes.')}
+ catch(e){say('Auto remove failed to load. Check your connection, or use the magic wand and brushes instead.',1)}b.disabled=false};
+$('save').onclick=()=>cv.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='cutout.png';a.click()});
+</script></body></html>

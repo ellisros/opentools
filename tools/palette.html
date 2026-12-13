@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Palette · opentools</title><link rel="stylesheet" href="../style.css"></head><body><div class="wrap">
+<div class="top"><a href="../">← opentools</a><span>runs in your browser</span></div>
+<h1>Palette</h1>
+<p class="lead">Drop an image to get its main colours. Click a swatch to copy the hex code.</p>
+<label class="drop" id="drop" style="display:block">Drop an image here or click to choose<input id="file" type="file" accept="image/*" hidden></label>
+<div id="out" class="grid" style="grid-template-columns:repeat(auto-fill,minmax(130px,1fr));margin-top:14px"></div>
+<p class="msg" id="msg" role="status"></p></div>
+<script>
+const $=i=>document.getElementById(i);
+async function run(f){if(!f||!f.type.startsWith('image/'))return $('msg').textContent='That is not an image file.';
+ const bm=await createImageBitmap(f),c=document.createElement('canvas'),s=64/Math.max(bm.width,bm.height);c.width=Math.max(1,bm.width*s|0);c.height=Math.max(1,bm.height*s|0);
+ const x=c.getContext('2d');x.drawImage(bm,0,0,c.width,c.height);const p=x.getImageData(0,0,c.width,c.height).data,bk={};
+ for(let i=0;i<p.length;i+=4){if(p[i+3]<128)continue;const k=(p[i]>>4)+','+(p[i+1]>>4)+','+(p[i+2]>>4),b=bk[k]||(bk[k]=[0,0,0,0]);b[0]+=p[i];b[1]+=p[i+1];b[2]+=p[i+2];b[3]++}
+ const all=Object.values(bk).sort((a,b)=>b[3]-a[3]).map(b=>[b[0]/b[3],b[1]/b[3],b[2]/b[3]]),pick=[];
+ for(const c of all){if(pick.every(q=>Math.hypot(c[0]-q[0],c[1]-q[1],c[2]-q[2])>60))pick.push(c);if(pick.length==8)break}
+ $('out').replaceChildren(...pick.map(c=>{const h='#'+c.map(v=>Math.round(v).toString(16).padStart(2,'0')).join(''),e=document.createElement('div');
+  e.className='sw';e.tabIndex=0;e.role='button';e.style.background=h;e.innerHTML='<span>'+h+'</span>';
+  const cp=()=>navigator.clipboard.writeText(h).then(()=>$('msg').textContent='Copied '+h);e.onclick=cp;e.onkeydown=k=>k.key=='Enter'&&cp();return e}));
+ $('msg').textContent=''}
+$('file').onchange=e=>run(e.target.files[0]);
+const d=$('drop');d.ondragover=e=>{e.preventDefault();d.classList.add('over')};d.ondragleave=()=>d.classList.remove('over');
+d.ondrop=e=>{e.preventDefault();d.classList.remove('over');run(e.dataTransfer.files[0])};
+</script></body></html>

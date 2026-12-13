@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>YouTube download · opentools</title><link rel="stylesheet" href="../style.css"></head><body><div class="wrap">
+<div class="top"><a href="../">← opentools</a><span>needs a downloader server</span></div>
+<h1>YouTube download</h1>
+<p class="lead">A web page alone can't fetch YouTube (browsers block it). This talks to a <a href="https://github.com/imputnet/cobalt">cobalt</a> server you run or trust. Set its address once; it's saved in this browser only. Only download what you have the right to.</p>
+<div class="panel grid">
+ <label style="display:grid">Server address<input id="api" type="url" placeholder="https://your-cobalt-server.example"></label>
+ <label style="display:grid">API key (only if your server needs one)<input id="key" type="password" autocomplete="off"></label>
+ <label style="display:grid">Video link<input id="url" type="url" placeholder="https://www.youtube.com/watch?v=…"></label>
+ <div class="bar" style="margin:0">
+  <label>Format <select id="fmt"><option>mp4</option><option>webm</option><option>mp3</option><option>ogg</option><option>wav</option><option>opus</option></select></label>
+  <label>Quality <select id="q"><option>1080</option><option>2160</option><option>1440</option><option>720</option><option>480</option><option>360</option></select></label>
+  <button id="go" class="go">Get download link</button>
+ </div>
+ <p class="msg" id="msg" role="status"></p>
+</div></div>
+<script>
+const $=i=>document.getElementById(i),say=(t,e)=>{$('msg').replaceChildren(t);$('msg').className='msg'+(e?' err':'')};
+$('api').value=localStorage.otApi||'';$('key').value=localStorage.otKey||'';
+const audio=['mp3','ogg','wav','opus'];
+$('fmt').onchange=()=>$('q').disabled=audio.includes($('fmt').value);
+$('go').onclick=async()=>{
+ const api=$('api').value.trim().replace(/\/$/,''),url=$('url').value.trim(),f=$('fmt').value;
+ if(!/^https?:\/\//.test(api))return say('Enter your server address first.',1);
+ if(!/^https?:\/\//.test(url))return say('Paste a video link.',1);
+ localStorage.otApi=api;localStorage.otKey=$('key').value;
+ const body=audio.includes(f)?{url,downloadMode:'audio',audioFormat:f}:{url,videoQuality:$('q').value,youtubeVideoCodec:f=='webm'?'vp9':'h264'};
+ const h={'Content-Type':'application/json',Accept:'application/json'};if($('key').value)h.Authorization='Api-Key '+$('key').value;
+ say('Asking the server…');
+ try{const r=await fetch(api+'/',{method:'POST',headers:h,body:JSON.stringify(body)}),j=await r.json();
+  if(j.url){const a=Object.assign(document.createElement('a'),{href:j.url,textContent:'Download '+(j.filename||'file'),className:'btn go',target:'_blank',rel:'noopener'});say(a)}
+  else say('Server said: '+(j.error?.code||j.status||r.status),1)}
+ catch(e){say('Could not reach the server. Check the address and that it allows requests from this site (CORS).',1)}};
+</script></body></html>
