@@ -8,10 +8,8 @@
 <header class="hero"><h1>Free tools.<br>No fuss.</h1><p>Cut out backgrounds, save videos, convert images. It all runs in your browser and nothing gets uploaded.</p></header>
 <div class="sheet">
  <a class="tool big" href="tools/remove-bg.html" style="--c:var(--lilac);--r:-3deg;--i:0">
-  <span class="art"><svg viewBox="0 0 400 400" aria-hidden="true">
-   <g stroke="#fffdf7" stroke-width="22" stroke-linejoin="round" fill="#fffdf7" style="filter:drop-shadow(0 8px 10px #3a2a7a55)"><path d="M96 400c6-70 50-104 104-104s98 34 104 104z"/><rect x="182" y="250" width="36" height="50" rx="14"/><ellipse cx="200" cy="200" rx="56" ry="64"/><path d="M142 192c-4-50 28-76 62-76 38 0 64 28 56 78-9-24-32-37-60-37-28 0-48 13-58 35z"/></g>
-   <path d="M96 400c6-70 50-104 104-104s98 34 104 104z" fill="#ff5fa2"/><rect x="182" y="250" width="36" height="50" rx="14" fill="#d99a78"/><ellipse cx="200" cy="200" rx="56" ry="64" fill="#f0bd98"/><path d="M142 192c-4-50 28-76 62-76 38 0 64 28 56 78-9-24-32-37-60-37-28 0-48 13-58 35z" fill="#2a1d18"/><circle cx="180" cy="208" r="5" fill="#2a1d18"/><circle cx="220" cy="208" r="5" fill="#2a1d18"/><path d="M184 232q16 12 32 0" stroke="#2a1d18" stroke-width="4" fill="none" stroke-linecap="round"/></svg></span>
-  <span class="tag"><b>Remove background</b><span>Turn any photo into a cut-out sticker. Automatic, then fix it with brushes.</span></span></a>
+  <span class="art ba"><img class="cutimg" src="assets/astronaut-cutout.webp" alt="" width="512" height="512"><img class="orig" src="assets/astronaut.webp" alt="" width="512" height="512"><i class="split" aria-hidden="true"></i><em class="chip l">Original</em><em class="chip r">Cut out</em></span>
+  <span class="tag"><b>Remove background</b><span>Automatic cut-out, then fix the edges with brushes. Hover to see it work.</span></span></a>
  <a class="tool" href="tools/yt.html" style="--c:var(--tan);--r:4deg;--i:1"><span class="art"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="5" fill="#fffdf7"/><path d="M10 9.2l5 2.8-5 2.8z" fill="#10241b"/></svg></span>
   <span class="tag"><b>YouTube download</b><span>MP4, MP3, WebM, WAV and more.</span></span></a>
  <a class="tool" href="tools/convert.html" style="--c:var(--sun);--r:-4deg;--i:2"><span class="art" style="border-radius:50%"><span class="glyph">PNG<br>↓<br>WEBP</span></span>
@@ -21,7 +19,7 @@
  <a class="tool" href="tools/palette.html" style="--c:var(--pink);--r:-2deg;--i:4"><span class="art" style="border-radius:40% 60% 55% 45%/50% 45% 55% 50%"><span class="dots"><i style="background:#2a1d18"></i><i style="background:#f0bd98"></i><i style="background:#ffd23f"></i><i style="background:#4cc9f0"></i></span></span>
   <span class="tag"><b>Palette</b><span>Steal the colours from any picture.</span></span></a>
 </div>
-<p class="note"><span>Free and open source.</span><span>Your files stay on your device.</span><a href="https://github.com/ellisros/opentools">Source on GitHub</a></p>
+<p class="note"><span>Free and open source.</span><span>Your files stay on your device.</span><a href="https://github.com/ellisros/opentools">Source on GitHub</a><span>Photo: NASA, public domain.</span></p>
 </main>
 <script src="vendor/qrcode.js"></script>
 <script>const q=qrcode(0,'M');q.addData(location.href);q.make();const n=q.getModuleCount();let d='';for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c} ${r}h1v1h-1z`;document.getElementById('qrpv').innerHTML=`<svg viewBox="0 0 ${n} ${n}" shape-rendering="crispEdges"><path d="${d}" fill="#10241b"/></svg>`</script>
