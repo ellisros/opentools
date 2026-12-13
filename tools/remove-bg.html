@@ -1,22 +1,21 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Remove background · opentools</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%23ff5fa2' stroke='%23fffdf7' stroke-width='2'/%3E%3C/svg%3E"><link rel="stylesheet" href="../style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%23ee85b0' stroke='%23fffdf7' stroke-width='2'/%3E%3C/svg%3E"><link rel="stylesheet" href="../style.css">
 <style>
 body{height:100dvh;overflow:hidden;display:grid;grid-template-rows:auto 1fr;background:var(--paper);--tool:var(--pink)}
 .nav{max-width:none;margin:0;width:100%;background:var(--paper);border-bottom:2px solid var(--ink);padding:10px 16px}
 .logo{box-shadow:none;border:2px solid var(--ink);padding:7px 14px 8px;font-size:18px}
-.crumb{color:var(--ink);font:400 18px/1 var(--disp)}
+.crumb{color:var(--ink);font:800 18px/1 var(--disp)}
 .nav .name{color:var(--mute);font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;flex:1;margin-left:4px}
 .nav .acts{display:flex;gap:8px}.nav .acts button{min-height:40px;padding:6px 16px}
 main{display:grid;grid-template-columns:1fr 310px;min-height:0}
-#stage{position:relative;overflow:hidden;background-color:var(--mat);background-image:linear-gradient(#ffffff30 1px,transparent 1px),linear-gradient(90deg,#ffffff30 1px,transparent 1px),linear-gradient(#ffffff12 1px,transparent 1px),linear-gradient(90deg,#ffffff12 1px,transparent 1px);background-size:100px 100px,100px 100px,20px 20px,20px 20px;touch-action:none;min-width:0}
+#stage{position:relative;overflow:hidden;background-color:var(--mat);background-image:linear-gradient(#ffffff22 1px,transparent 1px),linear-gradient(90deg,#ffffff22 1px,transparent 1px),linear-gradient(#ffffff0c 1px,transparent 1px),linear-gradient(90deg,#ffffff0c 1px,transparent 1px);background-size:100px 100px,100px 100px,20px 20px,20px 20px;touch-action:none;min-width:0}
 #world{position:absolute;left:0;top:0;transform-origin:0 0;line-height:0;outline:6px solid var(--paper);box-shadow:0 18px 40px -10px #062a19cc;will-change:transform}
 #world.checker{border:0;border-radius:0}
 #cv{display:block}
 #ring{position:absolute;border:2px solid #fff;border-radius:50%;pointer-events:none;box-shadow:0 0 0 1.5px var(--ink),inset 0 0 0 1.5px var(--ink);display:none;transform:translate(-50%,-50%);z-index:3}
 #empty{position:absolute;inset:0;display:grid;place-items:center;padding:24px}
-#empty .drop{width:min(540px,100%);min-height:300px;box-shadow:var(--lift);transform:rotate(-1.5deg);border:3px dashed #10241b55}
-#empty .drop:hover,#empty .drop.over{transform:rotate(0)}
-.tools{position:absolute;top:16px;left:50%;transform:translateX(-50%) rotate(-.6deg);z-index:4;display:flex;align-items:center;gap:4px;background:var(--paper);border-radius:22px;padding:7px;box-shadow:var(--lift);max-width:calc(100% - 24px);overflow-x:auto}
+#empty .drop{width:min(540px,100%);min-height:300px;box-shadow:var(--lift);border:3px dashed #10241b55}
+.tools{position:absolute;top:16px;left:50%;transform:translateX(-50%);z-index:4;display:flex;align-items:center;gap:4px;background:var(--paper);border-radius:22px;padding:7px;box-shadow:var(--lift);max-width:calc(100% - 24px);overflow-x:auto}
 .tools button{border:0;background:transparent;min-height:40px;padding:6px 12px;border-radius:14px;white-space:nowrap}
 .tools button:hover:not(:disabled){background:#eef3ec;transform:none}
 .tools button.on{background:var(--ink);color:var(--paper)}
@@ -24,12 +23,12 @@ main{display:grid;grid-template-columns:1fr 310px;min-height:0}
 .tools svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .tools .vr{width:2px;height:24px;background:#10241b22;margin:0 4px;flex:none;border-radius:2px}
 #zoom{position:absolute;left:16px;bottom:16px;z-index:4;background:var(--paper);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:800;box-shadow:var(--lift);font-variant-numeric:tabular-nums}
-#busy{position:absolute;inset:0;background:#1f8a5bcc;display:none;place-items:center;z-index:6}
-#busy>div{width:min(360px,86%);background:var(--paper);border-radius:26px;padding:24px;text-align:center;box-shadow:var(--lift);transform:rotate(-1.5deg)}
+#busy{position:absolute;inset:0;background:#1c7a52cc;display:none;place-items:center;z-index:6}
+#busy>div{width:min(360px,86%);background:var(--paper);border-radius:26px;padding:24px;text-align:center;box-shadow:var(--lift)}
 #busy progress{width:100%;height:10px}
-#busyT{font:400 1.2rem/1.2 var(--disp)}
+#busyT{font:800 1.2rem/1.2 var(--disp)}
 aside{background:var(--paper);border-left:2px solid var(--ink);padding:18px;overflow-y:auto;display:flex;flex-direction:column;gap:22px}
-aside h2{font:400 1.1rem/1.1 var(--disp);margin:0 0 12px}
+aside h2{font:800 1.1rem/1.1 var(--disp);margin:0 0 12px}
 aside label{display:grid;grid-template-columns:1fr auto;gap:4px 8px;font-weight:600}
 aside label output{color:var(--mute);font-variant-numeric:tabular-nums}
 aside label input[type=range]{grid-column:1/-1;width:100%}
@@ -40,11 +39,11 @@ aside .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .sw2.t{background:#fff conic-gradient(#e6ebe4 25%,#fff 0 50%,#e6ebe4 0 75%,#fff 0) 0 0/10px 10px}
 input[type=color]{width:34px;height:34px;padding:0;border:2px solid var(--ink);border-radius:50%;background:none;min-height:0;overflow:hidden}
 .hint{color:var(--mute);font-size:14px;margin:0;line-height:1.5}
-#status{background:var(--sun);border-radius:16px;padding:10px 14px;color:var(--ink);font-weight:600;transform:rotate(-1deg)}
+#status{background:var(--sun);border-radius:16px;padding:10px 14px;color:var(--ink);font-weight:600}
 #status.err{background:#ffd6dc}
 @media(max-width:860px){body{overflow:auto;height:auto;min-height:100dvh;display:block}main{display:flex;flex-direction:column}#stage{height:64dvh;flex:none}aside{border-left:0;border-top:2px solid var(--ink)}.nav .name,.tools .lb,.crumb{display:none}.nav .acts #copy{display:none}}
 </style></head><body>
-<nav class="nav"><a class="logo" href="../"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#ff5fa2"/><circle cx="12" cy="12" r="4" fill="#fffdf7"/></svg>opentools</a><span class="crumb">Remove background</span><span class="name" id="fname"></span>
+<nav class="nav"><a class="logo" href="../"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#ee85b0"/><circle cx="12" cy="12" r="4" fill="#fffdf7"/></svg>opentools</a><span class="crumb">Remove background</span><span class="name" id="fname"></span>
  <div class="acts"><button id="open">Open</button><button id="copy" disabled>Copy</button><button id="save" class="go" disabled>Download PNG</button></div></nav>
 <main>
  <div id="stage">
@@ -186,7 +185,7 @@ for(const[id,o]of[['size','oSize'],['hard','oHard'],['tol','oTol'],['soft','oSof
 const bgs=[null,'#ffffff','#000000'];
 function mkBg(c){const b=document.createElement('button');b.className='sw2'+(c?'':' t');if(c)b.style.background=c;b.setAttribute('aria-label',c?'Preview on '+c:'Preview on transparent');b.onclick=()=>{bgCol=c;for(const x of $('bgs').children)x.classList.remove('on');b.classList.add('on');sched()};return b}
 $('bgs').replaceChildren(...bgs.map(mkBg));$('bgs').firstChild.classList.add('on');
-const cp=Object.assign(document.createElement('input'),{type:'color',value:'#ffd23f',title:'Pick a colour',ariaLabel:'Preview on a custom colour'});cp.oninput=()=>{bgCol=cp.value;for(const x of $('bgs').children)x.classList.remove('on');sched()};$('bgs').append(cp);
+const cp=Object.assign(document.createElement('input'),{type:'color',value:'#f4cd5c',title:'Pick a colour',ariaLabel:'Preview on a custom colour'});cp.oninput=()=>{bgCol=cp.value;for(const x of $('bgs').children)x.classList.remove('on');sched()};$('bgs').append(cp);
 const pk=on=>{peek=on;sched()};$('peek').onpointerdown=()=>pk(true);addEventListener('pointerup',()=>peek&&pk(false));
 $('reset').onclick=()=>{snap();mctx.globalCompositeOperation='source-over';mctx.fillStyle='#fff';mctx.fillRect(0,0,W,H);touched();say('Cut-out reset.')};
 
