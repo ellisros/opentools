@@ -1,9 +1,12 @@
 name: publish
 on: {push: {branches: [main]}}
-permissions: {contents: write}
+permissions: {contents: write, pages: write}
 jobs:
   mirror:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - run: git push --force origin HEAD:gh-pages
+      # pushes made with GITHUB_TOKEN don't start a Pages build on their own
+      - run: gh api -X POST repos/${{ github.repository }}/pages/builds || true
+        env: {GH_TOKEN: "${{ github.token }}"}
