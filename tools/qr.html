@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>QR code · opentools</title><link rel="stylesheet" href="../style.css"></head><body><div class="wrap">
-<div class="top"><a href="../">← opentools</a><span>runs in your browser</span></div>
+<div class="top"><a href="../"><i></i>opentools</a><span>runs in your browser</span></div>
 <h1>QR code</h1>
 <p class="lead">Type a link or text. Download it as PNG or SVG.</p>
 <div class="panel grid">
@@ -9,7 +9,7 @@
  <div class="bar" style="margin:0"><button id="png" class="go" disabled>Download PNG</button><button id="svg" disabled>Download SVG</button></div>
  <p class="msg err" id="msg" role="alert"></p>
 </div></div>
-<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script src="../vendor/qrcode.js"></script>
 <script>
 const $=i=>document.getElementById(i),cv=$('cv');let q;
 function draw(){const t=$('t').value;$('msg').textContent='';$('png').disabled=$('svg').disabled=!t;

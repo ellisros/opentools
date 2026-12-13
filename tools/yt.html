@@ -1,33 +1,58 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>YouTube download · opentools</title><link rel="stylesheet" href="../style.css"></head><body><div class="wrap">
-<div class="top"><a href="../">← opentools</a><span>needs a downloader server</span></div>
+<div class="top"><a href="../"><i></i>opentools</a><span>Runs in your browser</span></div>
 <h1>YouTube download</h1>
-<p class="lead">A web page alone can't fetch YouTube (browsers block it). This talks to a <a href="https://github.com/imputnet/cobalt">cobalt</a> server you run or trust. Set its address once; it's saved in this browser only. Only download what you have the right to.</p>
+<p class="lead">Paste a link, pick a format, save the file. MP3, WAV and merged video are made right here in your browser. Only download what you have the right to.</p>
 <div class="panel grid">
- <label style="display:grid">Server address<input id="api" type="url" placeholder="https://your-cobalt-server.example"></label>
- <label style="display:grid">API key (only if your server needs one)<input id="key" type="password" autocomplete="off"></label>
- <label style="display:grid">Video link<input id="url" type="url" placeholder="https://www.youtube.com/watch?v=…"></label>
- <div class="bar" style="margin:0">
-  <label>Format <select id="fmt"><option>mp4</option><option>webm</option><option>mp3</option><option>ogg</option><option>wav</option><option>opus</option></select></label>
-  <label>Quality <select id="q"><option>1080</option><option>2160</option><option>1440</option><option>720</option><option>480</option><option>360</option></select></label>
-  <button id="go" class="go">Get download link</button>
- </div>
+ <label style="display:grid;gap:6px">Video link<input id="url" type="url" placeholder="https://www.youtube.com/watch?v=…" autocomplete="off"></label>
+ <div id="info" style="display:none;grid-template-columns:150px 1fr;gap:14px;align-items:center"><img id="thumb" alt="" style="width:150px;border-radius:8px;aspect-ratio:16/9;object-fit:cover;background:#ddd"><div><b id="title"></b><div class="msg" id="meta" style="margin:2px 0 0"></div></div></div>
+ <div><div class="msg" style="margin:0 0 6px;font-weight:600;color:var(--ink)">Format</div><div class="chips" id="fmts" role="radiogroup" aria-label="Format"></div></div>
+ <label id="qrow">Max quality <select id="q"><option value="2160">4K</option><option value="1440">1440p</option><option value="1080" selected>1080p</option><option value="720">720p</option><option value="480">480p</option><option value="360">360p</option></select></label>
+ <div class="bar"><button id="go" class="go">Download</button></div>
+ <progress id="pg" max="1" value="0" hidden style="width:100%;height:10px;accent-color:var(--blue)"></progress>
  <p class="msg" id="msg" role="status"></p>
-</div></div>
-<script>
-const $=i=>document.getElementById(i),say=(t,e)=>{$('msg').replaceChildren(t);$('msg').className='msg'+(e?' err':'')};
-$('api').value=localStorage.otApi||'';$('key').value=localStorage.otKey||'';
-const audio=['mp3','ogg','wav','opus'];
-$('fmt').onchange=()=>$('q').disabled=audio.includes($('fmt').value);
-$('go').onclick=async()=>{
- const api=$('api').value.trim().replace(/\/$/,''),url=$('url').value.trim(),f=$('fmt').value;
- if(!/^https?:\/\//.test(api))return say('Enter your server address first.',1);
- if(!/^https?:\/\//.test(url))return say('Paste a video link.',1);
- localStorage.otApi=api;localStorage.otKey=$('key').value;
- const body=audio.includes(f)?{url,downloadMode:'audio',audioFormat:f}:{url,videoQuality:$('q').value,youtubeVideoCodec:f=='webm'?'vp9':'h264'};
- const h={'Content-Type':'application/json',Accept:'application/json'};if($('key').value)h.Authorization='Api-Key '+$('key').value;
- say('Asking the server…');
- try{const r=await fetch(api+'/',{method:'POST',headers:h,body:JSON.stringify(body)}),j=await r.json();
-  if(j.url){const a=Object.assign(document.createElement('a'),{href:j.url,textContent:'Download '+(j.filename||'file'),className:'btn go',target:'_blank',rel:'noopener'});say(a)}
-  else say('Server said: '+(j.error?.code||j.status||r.status),1)}
- catch(e){say('Could not reach the server. Check the address and that it allows requests from this site (CORS).',1)}};
+</div>
+<details class="panel" style="margin-top:16px"><summary style="cursor:pointer;font-weight:700">Servers</summary>
+ <p class="msg">This page gets stream links from public <a href="https://github.com/TeamPiped/Piped">Piped</a> servers, which come and go. If a download fails, add a working server below (one per line), or leave it empty to use the public list.</p>
+ <textarea id="srv" rows="3" style="width:100%;font:13px ui-monospace,monospace;border:1.5px solid var(--ink);border-radius:8px;padding:8px" placeholder="https://pipedapi.example.com"></textarea>
+</details></div>
+<script type="module">
+const $=i=>document.getElementById(i),say=(t,e)=>{$('msg').textContent=t;$('msg').className='msg'+(e?' err':'')};
+const F=[['mp4','MP4 video'],['webm','WebM video'],['mp3','MP3 audio'],['m4a','M4A audio'],['opus','Opus audio'],['wav','WAV audio']];let fmt='mp4',meta=null,metaId='';
+$('fmts').replaceChildren(...F.map(([k,l])=>{const b=document.createElement('button');b.textContent=l;b.role='radio';b.onclick=()=>pick(k);b.dataset.k=k;return b}));
+function pick(k){fmt=k;for(const b of $('fmts').children){b.classList.toggle('on',b.dataset.k==k);b.setAttribute('aria-checked',b.dataset.k==k)}$('qrow').style.display=['mp4','webm'].includes(k)?'':'none'}pick('mp4');
+$('srv').value=localStorage.otPiped||'';$('srv').onchange=()=>localStorage.otPiped=$('srv').value;
+const vid=u=>{try{const x=new URL(u),h=x.hostname.replace(/^(www|m|music)\./,'');if(h=='youtu.be')return x.pathname.slice(1,12);if(h=='youtube.com'){return x.searchParams.get('v')||(x.pathname.match(/^\/(?:shorts|embed|live)\/([\w-]{11})/)||[])[1]}}catch{}};
+async function servers(){const mine=$('srv').value.split(/\s+/).filter(s=>/^https?:\/\//.test(s));if(mine.length)return mine.map(s=>s.replace(/\/$/,''));
+ try{const l=await (await fetch('https://piped-instances.kavin.rocks/')).json();const a=l.map(i=>i.api_url).filter(Boolean);if(a.length)return a.sort(()=>Math.random()-.5)}catch{}return['https://pipedapi.kavin.rocks']}
+const timeout=(p,ms)=>Promise.race([p,new Promise((_,r)=>setTimeout(()=>r(new Error('timeout')),ms))]);
+async function streams(id){for(const s of (await servers()).slice(0,8)){try{const r=await timeout(fetch(`${s}/streams/${id}`),9000);if(!r.ok)continue;const j=await r.json();if(j.audioStreams||j.videoStreams)return j}catch{}}throw new Error('No server answered. Try again, or add a working Piped server under Servers.')}
+let t;$('url').oninput=()=>{clearTimeout(t);$('info').style.display='none';meta=null;t=setTimeout(async()=>{const id=vid($('url').value.trim());if(!id)return;say('Looking it up…');
+ try{meta=await streams(id);metaId=id;$('thumb').src=meta.thumbnailUrl||'';$('title').textContent=meta.title;const s=meta.duration|0;$('meta').textContent=[meta.uploader,Math.floor(s/60)+':'+String(s%60).padStart(2,'0')].filter(Boolean).join(' · ');$('info').style.display='grid';say('')}catch(e){say(e.message,1)}},500)};
+const h=s=>parseInt(s.height||s.quality)||0,mime=s=>(s.mimeType||'').split(';')[0],best=(a,m)=>a.filter(s=>mime(s)==m).sort((x,y)=>y.bitrate-x.bitrate)[0];
+async function grab(url,label){const r=await fetch(url);if(!r.ok)throw new Error('The server refused the file ('+r.status+'). Try again or use another server.');const n=+r.headers.get('Content-Length')||0,rd=r.body.getReader(),ch=[];let got=0;
+ for(;;){const{done,value}=await rd.read();if(done)break;ch.push(value);got+=value.length;$('pg').hidden=false;$('pg').value=n?got/n:0;say(label+(n?' '+Math.round(got/n*100)+'%':''))}
+ const o=new Uint8Array(got);let p=0;for(const c of ch){o.set(c,p);p+=c.length}return o}
+let ff;async function ffmpeg(){if(ff)return ff;say('Loading converter (about 30 MB, once)…');const{FFmpeg}=await import('../vendor/ffmpeg/index.js'),b=new URL('../vendor/ffmpeg/',location.href).href;ff=new FFmpeg();await ff.load({coreURL:b+'ffmpeg-core.js',wasmURL:b+'ffmpeg-core.wasm'});return ff}
+async function run(args,inputs,out){const f=await ffmpeg();for(const[k,v]of Object.entries(inputs))await f.writeFile(k,v);say('Converting…');$('pg').hidden=true;
+ if(await f.exec(args)!==0)throw new Error('Conversion failed.');const d=await f.readFile(out);for(const k of[...Object.keys(inputs),out])await f.deleteFile(k).catch(()=>{});return d}
+const save=(d,ext)=>{const n=(meta.title||'video').replace(/[\\/:*?"<>|]+/g,'').slice(0,100)+'.'+ext,a=Object.assign(document.createElement('a'),{href:URL.createObjectURL(new Blob([d])),download:n});a.click();say('Saved '+n)};
+$('go').onclick=async()=>{if(!meta)return say('Paste a video link first.',1);$('go').disabled=true;$('pg').hidden=true;
+ try{const A=meta.audioStreams||[],V=(meta.videoStreams||[]);
+  if(['mp3','m4a','opus','wav'].includes(fmt)){
+   const a=fmt=='m4a'?best(A,'audio/mp4')||best(A,'audio/webm'):best(A,'audio/webm')||best(A,'audio/mp4');if(!a)throw new Error('No audio stream found.');
+   const d=await grab(a.url,'Downloading audio');
+   if(fmt=='m4a'&&mime(a)=='audio/mp4')save(d,'m4a');
+   else if(fmt=='mp3')save(await run(['-i','in','-vn','-c:a','libmp3lame','-q:a','2','out.mp3'],{in:d},'out.mp3'),'mp3');
+   else if(fmt=='wav')save(await run(['-i','in','-vn','out.wav'],{in:d},'out.wav'),'wav');
+   else if(fmt=='opus'&&mime(a)=='audio/webm')save(await run(['-i','in','-vn','-c:a','copy','-f','ogg','out.opus'],{in:d},'out.opus'),'opus');
+   else save(await run(['-i','in','-vn','-c:a','libopus','-f','ogg','out.opus'],{in:d},'out.opus'),'opus');
+  }else{
+   const m=fmt=='webm'?'video/webm':'video/mp4',q=+$('q').value,c=V.filter(s=>mime(s)==m&&h(s)<=q).sort((x,y)=>h(y)-h(x)||y.bitrate-x.bitrate)[0];
+   if(!c)throw new Error('No '+fmt.toUpperCase()+' video at that quality. Pick a lower quality or another format.');
+   const v=await grab(c.url,'Downloading video');
+   if(!c.videoOnly)save(v,fmt);
+   else{const a=best(A,fmt=='webm'?'audio/webm':'audio/mp4');if(!a)throw new Error('No matching audio stream found.');const au=await grab(a.url,'Downloading audio');
+    save(await run(['-i','v','-i','a','-c','copy','-map','0:v:0','-map','1:a:0','out.'+fmt],{v,a:au},'out.'+fmt),fmt)}}
+  $('pg').hidden=true}
+ catch(e){$('pg').hidden=true;say(e.message||'Download failed.',1)}$('go').disabled=false};
 </script></body></html>
