@@ -1,13 +1,13 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>QR code · opentools</title><link rel="stylesheet" href="../style.css"></head><body><div class="band"><header class="hd"><a class="logo" href="../"><i></i>opentools</a><span>Runs in your browser</span></header>
-<h1>QR code</h1><p>Type a link or text. Download it as PNG or SVG.</p></div>
-<div class="wrap">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>QR code · opentools</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='7' fill='%235446f5'/%3E%3Ccircle cx='12' cy='12' r='4.5' fill='%23fff'/%3E%3C/svg%3E"><link rel="stylesheet" href="../style.css"></head><body><nav class="nav"><a class="logo" href="../"><svg viewBox="0 0 24 24"><rect width="24" height="24" rx="7" fill="#5446f5"/><circle cx="12" cy="12" r="4.5" fill="#fff"/></svg>opentools</a><span class="crumb">QR code</span><span class="sp"></span><a class="ext" href="https://github.com/ellisros/opentools">GitHub</a></nav>
+<main class="page"><header class="head"><h1>QR code</h1><p>Type a link or text. Download it as PNG or SVG.</p></header>
+<div class="narrow">
 <div class="panel grid">
  <label style="display:grid">Text or link<input id="t" type="text" placeholder="https://example.com"></label>
  <div class="bar" style="margin:0"><label>Error correction <select id="ec"><option value="M">Medium</option><option value="L">Low (smaller)</option><option value="Q">High</option><option value="H">Highest</option></select></label></div>
  <div class="checker" style="justify-self:start"><canvas id="cv" width="0" height="0" style="cursor:default;width:min(320px,100%)"></canvas></div>
  <div class="bar" style="margin:0"><button id="png" class="go" disabled>Download PNG</button><button id="svg" disabled>Download SVG</button></div>
  <p class="msg err" id="msg" role="alert"></p>
-</div></div>
+</div></div></main>
 <script src="../vendor/qrcode.js"></script>
 <script>
 const $=i=>document.getElementById(i),cv=$('cv');let q;

@@ -1,89 +1,85 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Remove background · opentools</title><link rel="stylesheet" href="../style.css">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Remove background · opentools</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='7' fill='%235446f5'/%3E%3Ccircle cx='12' cy='12' r='4.5' fill='%23fff'/%3E%3C/svg%3E"><link rel="stylesheet" href="../style.css">
 <style>
-:root{--stage:#0b1110;--chrome:#112a28;--cl:#27433f;--tx:#e8eeea;--dim:#8fa6a0}
-body{background:var(--chrome);color:var(--tx);height:100dvh;overflow:hidden;display:grid;grid-template-rows:auto auto 1fr}
-[hidden]{display:none!important}
-header.hd{padding:10px 16px;border-bottom:1px solid var(--cl);gap:12px}
-.hd .name{color:var(--dim);font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;text-align:left;margin-left:8px}
-.hd .acts{display:flex;gap:8px}
-body button,body select{background:#1a3a37;color:var(--tx);border-color:var(--cl);min-height:38px}
-body button:hover:not(:disabled){background:var(--tx);color:var(--chrome);border-color:var(--tx)}
-body button.go{background:var(--amber);border-color:var(--amber);color:var(--ink)}
-body button.go:hover:not(:disabled){background:var(--amber-d);border-color:var(--amber-d);color:var(--ink)}
-body button.on{background:var(--tx);border-color:var(--tx);color:var(--chrome)}
-.tools{display:flex;gap:6px;align-items:center;padding:8px 16px;border-bottom:1px solid var(--cl);overflow-x:auto;white-space:nowrap}
-.tools button{padding:6px 14px 6px 10px}
-.tools svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.tools .sp{flex:1;min-width:8px}.tools .vr{width:1px;height:24px;background:var(--cl);margin:0 6px;flex:none}
-.tools kbd{font:12px ui-monospace,monospace;opacity:.55;margin-left:2px}
-main{display:grid;grid-template-columns:1fr 280px;min-height:0}
-#stage{position:relative;overflow:hidden;background:var(--stage);touch-action:none;min-width:0}
-#world{position:absolute;left:0;top:0;transform-origin:0 0;line-height:0;box-shadow:0 0 0 1px #000,0 24px 70px #000a;will-change:transform}
-#world.checker{background:#fff conic-gradient(#cfd6d3 25%,#fff 0 50%,#cfd6d3 0 75%,#fff 0) 0 0/20px 20px;border:0;border-radius:0}
+body{height:100dvh;overflow:hidden;display:grid;grid-template-rows:auto 1fr}
+.nav{max-width:none;margin:0;width:100%;border-bottom:1px solid var(--line);background:var(--surface);height:58px}
+.nav .name{color:var(--mute);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;flex:1;margin-left:6px}
+.nav .acts{display:flex;gap:8px}.nav .acts button{min-height:36px;padding:6px 14px}
+main{display:grid;grid-template-columns:1fr 300px;min-height:0}
+#stage{position:relative;overflow:hidden;background:#ececf0 radial-gradient(#17171c12 1px,transparent 1.2px) 0 0/18px 18px;touch-action:none;min-width:0}
+#world{position:absolute;left:0;top:0;transform-origin:0 0;line-height:0;box-shadow:0 0 0 1px #17171c14,0 12px 40px #17171c1f;will-change:transform}
+#world.checker{border:0;border-radius:0}
 #cv{display:block}
-#ring{position:absolute;border:1.5px solid #fff;border-radius:50%;pointer-events:none;box-shadow:0 0 0 1px #000a,inset 0 0 0 1px #000a;display:none;transform:translate(-50%,-50%)}
+#ring{position:absolute;border:1.5px solid #fff;border-radius:50%;pointer-events:none;box-shadow:0 0 0 1px #17171c99,inset 0 0 0 1px #17171c99;display:none;transform:translate(-50%,-50%);z-index:3}
 #empty{position:absolute;inset:0;display:grid;place-items:center;padding:24px}
-#empty .drop{border-color:#4d6e68;color:var(--tx);width:min(560px,100%);min-height:260px}
-#empty .drop span{color:var(--dim)}#empty .drop.over,#empty .drop:hover{background:#ffc21a26;border-color:var(--amber)}
-#busy{position:absolute;inset:0;background:#0b1110e6;display:none;place-items:center;z-index:5}
-#busy div{width:min(380px,80%);text-align:center}
-#busy progress{width:100%;height:8px;accent-color:var(--amber)}
-aside{border-left:1px solid var(--cl);padding:16px;overflow-y:auto;display:flex;flex-direction:column;gap:20px}
-aside h2{font-size:15px;font-stretch:125%;font-weight:800;margin:0 0 10px;letter-spacing:-.01em}
-aside label{display:grid;grid-template-columns:1fr auto;gap:2px 8px;font-weight:500;color:#cfdcd7}
-aside label output{color:var(--dim);font-variant-numeric:tabular-nums}
-aside label input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--amber)}
-aside .row{display:flex;gap:6px;flex-wrap:wrap}
-aside .row button{flex:1;justify-content:center}
-.sw2{width:36px;height:36px;border-radius:50%;border:2px solid var(--cl);padding:0!important;min-height:0!important;flex:none!important}
-.sw2.on{border-color:var(--amber)}
-.sw2.t{background:#fff conic-gradient(#cfd6d3 25%,#fff 0 50%,#cfd6d3 0 75%,#fff 0) 0 0/10px 10px}
-input[type=color]{width:36px;height:36px;padding:0;border:2px solid var(--cl);border-radius:50%;background:none;min-height:0}
-.hint{color:var(--dim);font-size:13px;margin:0}.err{color:#ff9b93}
-#status{background:#0b1110;border-radius:10px;padding:10px 12px;color:#cfdcd7}
-@media(max-width:860px){body{overflow:auto;height:auto;min-height:100dvh;display:flex;flex-direction:column}main{display:flex;flex-direction:column}#stage{height:60dvh;flex:none}aside{border-left:0;border-top:1px solid var(--cl)}.hd .name{display:none}}
+#empty .drop{width:min(520px,100%);min-height:280px}
+.tools{position:absolute;top:14px;left:50%;transform:translateX(-50%);z-index:4;display:flex;align-items:center;gap:2px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:5px;box-shadow:0 6px 24px #17171c14;max-width:calc(100% - 24px);overflow-x:auto}
+.tools button{border:0;background:transparent;min-height:36px;padding:6px 11px;border-radius:9px;color:var(--mute);white-space:nowrap}
+.tools button:hover:not(:disabled){background:var(--sunk);color:var(--ink)}
+.tools button.on{background:var(--accent-soft);color:var(--accent)}
+.tools button.go{background:var(--accent);color:#fff;margin-right:4px}
+.tools svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.tools .vr{width:1px;height:22px;background:var(--line);margin:0 4px;flex:none}
+#zoom{position:absolute;left:14px;bottom:14px;z-index:4;background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:3px 11px;font-size:12px;font-weight:600;color:var(--mute);font-variant-numeric:tabular-nums}
+#busy{position:absolute;inset:0;background:#f6f6f8cc;backdrop-filter:blur(6px);display:none;place-items:center;z-index:6}
+#busy>div{width:min(360px,86%);background:var(--surface);border:1px solid var(--line);border-radius:var(--r-l);padding:22px;text-align:center}
+#busy progress{width:100%;height:6px}
+aside{background:var(--surface);border-left:1px solid var(--line);padding:18px;overflow-y:auto;display:flex;flex-direction:column;gap:22px}
+aside h2{font-size:13px;font-weight:600;margin:0 0 10px}
+aside label{display:grid;grid-template-columns:1fr auto;gap:4px 8px;font-weight:500;color:var(--ink)}
+aside label output{color:var(--mute);font-variant-numeric:tabular-nums;font-weight:500}
+aside label input[type=range]{grid-column:1/-1;width:100%}
+aside .seg{display:flex}aside .seg button{flex:1}
+aside .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.sw2{width:30px;height:30px;border-radius:50%;border:1px solid var(--line-2);padding:0!important;min-height:0!important;box-shadow:0 0 0 2px #fff,0 0 0 2px transparent}
+.sw2.on{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--accent)}
+.sw2.t{background:#fff conic-gradient(#e4e4ea 25%,#fff 0 50%,#e4e4ea 0 75%,#fff 0) 0 0/10px 10px}
+input[type=color]{width:30px;height:30px;padding:0;border:1px solid var(--line-2);border-radius:50%;background:none;min-height:0;overflow:hidden}
+.hint{color:var(--mute);font-size:13px;margin:0;line-height:1.5}
+#status{background:var(--sunk);border-radius:var(--r);padding:10px 12px;color:var(--ink);font-size:13px}
+#status.err{background:#fef3f2}
+@media(max-width:860px){body{overflow:auto;height:auto;min-height:100dvh;display:block}main{display:flex;flex-direction:column}#stage{height:64dvh;flex:none}aside{border-left:0;border-top:1px solid var(--line)}.nav .name,.tools .lb{display:none}.nav .acts #copy{display:none}}
 </style></head><body>
-<header class="hd"><a class="logo" href="../"><i></i>opentools</a><span class="name" id="fname">Remove background</span>
- <div class="acts"><button id="open">Open image</button><button id="copy" disabled>Copy</button><button id="save" class="go" disabled>Download PNG</button></div></header>
-<div class="tools" role="toolbar" aria-label="Tools">
- <button id="tAuto" class="go" disabled><svg viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></svg>Auto remove</button>
- <span class="vr"></span>
- <button id="tErase" class="on" disabled><svg viewBox="0 0 24 24"><path d="M7 21h12M5.5 15.5l9-9a2.1 2.1 0 013 0l1.5 1.5a2.1 2.1 0 010 3l-8 8H9z"/></svg>Erase <kbd>E</kbd></button>
- <button id="tRestore" disabled><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 109-9 9 9 0 00-6.4 2.6L3 8M3 3v5h5"/></svg>Restore <kbd>R</kbd></button>
- <button id="tWand" disabled><svg viewBox="0 0 24 24"><path d="M15 4V2M15 16v-2M8 9h2M20 9h2M17.8 11.8L19 13M17.8 6.2L19 5M3 21l9-9M12.2 6.2L11 5"/></svg>Wand <kbd>W</kbd></button>
- <button id="tHand" disabled><svg viewBox="0 0 24 24"><path d="M18 11V6a2 2 0 00-4 0M14 10V4a2 2 0 00-4 0v6M10 10.5V6a2 2 0 00-4 0v8M18 8a2 2 0 014 0v6a8 8 0 01-8 8h-2c-2.8 0-4.5-.9-5.9-2.4L3.4 16a2 2 0 013-2.8L8 15"/></svg>Move <kbd>H</kbd></button>
- <span class="sp"></span>
- <button id="undo" disabled aria-label="Undo"><svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5M4 9h10a6 6 0 010 12h-3"/></svg>Undo</button>
- <button id="redo" disabled aria-label="Redo"><svg viewBox="0 0 24 24"><path d="M15 14l5-5-5-5M20 9H10a6 6 0 000 12h3"/></svg>Redo</button>
- <button id="fit" disabled aria-label="Fit to screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Fit</button>
-</div>
+<nav class="nav"><a class="logo" href="../"><svg viewBox="0 0 24 24"><rect width="24" height="24" rx="7" fill="#5446f5"/><circle cx="12" cy="12" r="4.5" fill="#fff"/></svg>opentools</a><span class="crumb">Remove background</span><span class="name" id="fname"></span>
+ <div class="acts"><button id="open">Open</button><button id="copy" disabled>Copy</button><button id="save" class="go" disabled>Download PNG</button></div></nav>
 <main>
  <div id="stage">
+  <div class="tools" id="toolsbar" role="toolbar" aria-label="Tools" hidden>
+   <button id="tAuto" class="go" aria-label="Auto remove" disabled><svg viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></svg><span class="lb">Auto</span></button>
+   <button id="tErase" class="on" aria-label="Erase (E)" title="Erase (E)" disabled><svg viewBox="0 0 24 24"><path d="M7 21h12M5.5 15.5l9-9a2.1 2.1 0 013 0l1.5 1.5a2.1 2.1 0 010 3l-8 8H9z"/></svg><span class="lb">Erase</span></button>
+   <button id="tRestore" aria-label="Restore (R)" title="Restore (R)" disabled><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 109-9 9 9 0 00-6.4 2.6L3 8M3 3v5h5"/></svg><span class="lb">Restore</span></button>
+   <button id="tWand" aria-label="Magic wand (W)" title="Magic wand (W)" disabled><svg viewBox="0 0 24 24"><path d="M15 4V2M15 16v-2M8 9h2M20 9h2M17.8 11.8L19 13M17.8 6.2L19 5M3 21l9-9M12.2 6.2L11 5"/></svg><span class="lb">Wand</span></button>
+   <button id="tHand" aria-label="Move (H)" title="Move (H, or hold Space)" disabled><svg viewBox="0 0 24 24"><path d="M18 11V6a2 2 0 00-4 0M14 10V4a2 2 0 00-4 0v6M10 10.5V6a2 2 0 00-4 0v8M18 8a2 2 0 014 0v6a8 8 0 01-8 8h-2c-2.8 0-4.5-.9-5.9-2.4L3.4 16a2 2 0 013-2.8L8 15"/></svg><span class="lb">Move</span></button>
+   <span class="vr"></span>
+   <button id="undo" aria-label="Undo" title="Undo (Ctrl+Z)" disabled><svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5M4 9h10a6 6 0 010 12h-3"/></svg></button>
+   <button id="redo" aria-label="Redo" title="Redo (Shift+Ctrl+Z)" disabled><svg viewBox="0 0 24 24"><path d="M15 14l5-5-5-5M20 9H10a6 6 0 000 12h3"/></svg></button>
+   <button id="fit" aria-label="Fit to screen" title="Fit (0)" disabled><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+  </div>
   <div id="empty"><label class="drop" id="drop"><strong>Drop an image here</strong><span>or click to choose. It never leaves your device.</span><input id="file" type="file" accept="image/*" hidden></label></div>
   <div id="world" class="checker" hidden><canvas id="cv"></canvas></div>
-  <div id="ring"></div>
-  <div id="busy"><div><p id="busyT" style="margin:0 0 10px;font-weight:600"></p><progress id="busyP" max="1"></progress><p class="hint" id="busyN" style="margin-top:8px"></p></div></div>
+  <div id="ring"></div><span id="zoom" hidden>100%</span>
+  <div id="busy"><div><p id="busyT" style="margin:0 0 12px;font-weight:600"></p><progress id="busyP" max="1"></progress><p class="hint" id="busyN" style="margin-top:8px"></p></div></div>
  </div>
  <aside>
-  <p id="status" class="hint" role="status">Open an image to begin. The cut-out model loads once and is cached.</p>
+  <p id="status" class="hint" role="status">Open an image to begin. The cut-out model downloads once, then works offline.</p>
   <section data-for="erase restore"><h2>Brush</h2>
    <label>Size <output id="oSize">40</output><input id="size" type="range" min="2" max="400" value="40"></label>
-   <label style="margin-top:10px">Hardness <output id="oHard">70</output><input id="hard" type="range" min="0" max="100" value="70"></label>
-   <p class="hint" style="margin-top:8px">Erase removes what you paint over. Restore brings the original back. [ and ] change size.</p></section>
-  <section data-for="wand" hidden><h2>Wand</h2>
-   <div class="row" style="margin-bottom:10px"><button id="wRemove" class="on">Remove</button><button id="wKeep">Keep</button></div>
+   <label style="margin-top:12px">Hardness <output id="oHard">70</output><input id="hard" type="range" min="0" max="100" value="70"></label>
+   <p class="hint" style="margin-top:10px">Erase removes what you paint. Restore paints the original back. Use [ and ] to resize.</p></section>
+  <section data-for="wand" hidden><h2>Magic wand</h2>
+   <div class="seg" style="margin-bottom:12px"><button id="wRemove" class="on">Remove</button><button id="wKeep">Keep</button></div>
    <label>Tolerance <output id="oTol">24</output><input id="tol" type="range" min="1" max="100" value="24"></label>
-   <p class="hint" style="margin-top:8px">Click a colour to remove or keep that whole connected area. Alt-click does the opposite.</p></section>
-  <section data-for="hand" hidden><h2>Move</h2><p class="hint">Drag to pan. Scroll to zoom. Hold Space with any tool to pan.</p></section>
+   <p class="hint" style="margin-top:10px">Click a colour to remove or keep the whole connected area. Alt-click does the opposite.</p></section>
+  <section data-for="hand" hidden><h2>Move</h2><p class="hint">Drag to pan, scroll or pinch to zoom. Hold Space with any tool to pan.</p></section>
   <section><h2>Edges</h2>
    <label>Soften <output id="oSoft">0</output><input id="soft" type="range" min="0" max="20" value="0"></label>
-   <label style="margin-top:10px">Shrink / grow <output id="oShift">0</output><input id="shift" type="range" min="-10" max="10" value="0"></label></section>
-  <section><h2>Preview on</h2>
+   <label style="margin-top:12px">Shrink or grow <output id="oShift">0</output><input id="shift" type="range" min="-10" max="10" value="0"></label></section>
+  <section><h2>Preview background</h2>
    <div class="row" id="bgs"></div>
-   <button id="peek" style="width:100%;margin-top:10px;justify-content:center" disabled>Hold to see original</button></section>
+   <button id="peek" style="width:100%;margin-top:12px" disabled>Hold to compare with original</button></section>
   <section><h2>Export</h2>
-   <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="trim"> Crop to the subject</label>
-   <div class="row" style="margin-top:10px"><button id="reset" disabled>Reset cut-out</button></div></section>
+   <label style="display:flex;gap:8px;align-items:center;font-weight:500"><input type="checkbox" id="trim"> Crop to the subject</label>
+   <button id="reset" style="width:100%;margin-top:12px" disabled>Reset cut-out</button></section>
  </aside>
 </main>
 <script type="module">
@@ -93,7 +89,7 @@ let W=0,H=0,orig,origPx,M,mctx,R,rctx,refined=false,tool='erase',wandKeep=false,
 let undo=[],redo=[],ptrs=new Map(),stroking=false,last,panning=null,pinch=null,raf=0,refDirty=true;
 const say=(t,e)=>{$('status').textContent=t;$('status').className='hint'+(e?' err':'')};
 const mk=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
-const enable=on=>document.querySelectorAll('.tools button,#copy,#save,#peek,#reset').forEach(b=>b.disabled=!on);
+const enable=on=>{document.querySelectorAll('.tools button,#copy,#save,#peek,#reset').forEach(b=>b.disabled=!on);$('toolsbar').hidden=$('zoom').hidden=!on};
 
 /* ---- load ---- */
 async function load(file){
@@ -103,7 +99,7 @@ async function load(file){
  orig=mk(W,H);orig.getContext('2d').drawImage(bm,0,0,W,H);origPx=null;
  M=mk(W,H);mctx=M.getContext('2d',{willReadFrequently:true});mctx.fillStyle='#fff';mctx.fillRect(0,0,W,H);
  R=mk(W,H);rctx=R.getContext('2d');cv.width=W;cv.height=H;undo=[];redo=[];refDirty=true;
- fileName=file.name.replace(/\.[^.]+$/,'')||'image';$('fname').textContent=file.name+' · '+W+'×'+H+(s<1?' (scaled down)':'');
+ fileName=file.name.replace(/\.[^.]+$/,'')||'image';$('fname').textContent=file.name+', '+W+' × '+H+(s<1?' (scaled down)':'');
  $('empty').hidden=true;world.hidden=false;enable(true);fit();draw();syncHist();
  say('Running auto remove…');autoRemove()}
 $('file').onchange=e=>load(e.target.files[0]);$('open').onclick=()=>$('file').click();
@@ -131,8 +127,8 @@ const sched=()=>raf||(raf=requestAnimationFrame(draw));
 function touched(){refDirty=true;if(!stroking)refine();sched()}
 
 /* ---- view ---- */
-function applyView(){world.style.transform=`translate(${view.x}px,${view.y}px) scale(${view.k})`;$('ring').dataset.k=view.k}
-function fit(){const r=stage.getBoundingClientRect(),k=Math.min(r.width/W,r.height/H)*.92;view={k,x:(r.width-W*k)/2,y:(r.height-H*k)/2};applyView()}
+function applyView(){world.style.transform=`translate(${view.x}px,${view.y}px) scale(${view.k})`;$('zoom').textContent=Math.round(view.k*100)+'%';$('ring').dataset.k=view.k}
+function fit(){const r=stage.getBoundingClientRect(),T=68,B=44,k=Math.min((r.width-48)/W,(r.height-T-B)/H);view={k,x:(r.width-W*k)/2,y:T+(r.height-T-B-H*k)/2};applyView()}
 $('fit').onclick=fit;addEventListener('resize',()=>W&&fit());
 stage.addEventListener('wheel',e=>{if(!W)return;e.preventDefault();const r=stage.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top,
  k=Math.min(40,Math.max(.05,view.k*Math.exp(-e.deltaY*(e.ctrlKey?.01:.0015))));view.x=px-(px-view.x)*k/view.k;view.y=py-(py-view.y)*k/view.k;view.k=k;applyView();moveRing(e)},{passive:false});
@@ -186,7 +182,7 @@ for(const[id,o]of[['size','oSize'],['hard','oHard'],['tol','oTol'],['soft','oSof
 const bgs=[null,'#ffffff','#000000'];
 function mkBg(c){const b=document.createElement('button');b.className='sw2'+(c?'':' t');if(c)b.style.background=c;b.setAttribute('aria-label',c?'Preview on '+c:'Preview on transparent');b.onclick=()=>{bgCol=c;for(const x of $('bgs').children)x.classList.remove('on');b.classList.add('on');sched()};return b}
 $('bgs').replaceChildren(...bgs.map(mkBg));$('bgs').firstChild.classList.add('on');
-const cp=Object.assign(document.createElement('input'),{type:'color',value:'#2b3bff',title:'Pick a colour',ariaLabel:'Preview on a custom colour'});cp.oninput=()=>{bgCol=cp.value;for(const x of $('bgs').children)x.classList.remove('on');sched()};$('bgs').append(cp);
+const cp=Object.assign(document.createElement('input'),{type:'color',value:'#5446f5',title:'Pick a colour',ariaLabel:'Preview on a custom colour'});cp.oninput=()=>{bgCol=cp.value;for(const x of $('bgs').children)x.classList.remove('on');sched()};$('bgs').append(cp);
 const pk=on=>{peek=on;sched()};$('peek').onpointerdown=()=>pk(true);addEventListener('pointerup',()=>peek&&pk(false));
 $('reset').onclick=()=>{snap();mctx.globalCompositeOperation='source-over';mctx.fillStyle='#fff';mctx.fillRect(0,0,W,H);touched();say('Cut-out reset.')};
 

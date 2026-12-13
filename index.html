@@ -1,19 +1,29 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>opentools</title><link rel="stylesheet" href="style.css"></head>
-<body class="band board">
-<header class="hd"><a class="logo" href="./"><i></i>opentools</a><span>Free. No accounts. Nothing uploaded.</span></header>
-<h1>opentools</h1>
-<p class="lead">Take one off the wall, use it, hang it back. Everything runs in your browser.</p>
-<nav class="slots" aria-label="Tools">
-<a class="slot big s1" href="tools/remove-bg.html"><div><span class="tag">Remove background</span><p>Cuts the subject out automatically. Then fix the edges with erase, restore and wand brushes.</p></div>
- <svg viewBox="0 0 120 100"><circle cx="60" cy="30" r="17"/><path d="M22 92c3-22 20-30 38-30s35 8 38 30z"/><path d="M8 8h14M8 8v14M112 8H98M112 8v14M8 92h14M8 92V78M112 92H98M112 92V78" stroke-dasharray="3 5"/></svg><small>Works offline</small></a>
-<a class="slot s2" href="tools/yt.html"><div><span class="tag">YouTube download</span><p>MP4, WebM, MP3, M4A, Opus, WAV.</p></div>
- <svg viewBox="0 0 100 70"><rect x="6" y="6" width="88" height="58" rx="18"/><path d="M40 22l24 13-24 13z"/></svg><small>Needs internet</small></a>
-<a class="slot s3" href="tools/convert.html"><div><span class="tag">Image convert</span><p>PNG, JPG, WebP. Smaller files, no metadata.</p></div>
- <svg viewBox="0 0 100 70"><rect x="6" y="6" width="46" height="40" rx="8"/><rect x="48" y="24" width="46" height="40" rx="8"/><path d="M58 40l8-8 8 8"/></svg><small>Works offline</small></a>
-<a class="slot s4" href="tools/qr.html"><div><span class="tag">QR code</span><p>Link or text to a crisp PNG or SVG.</p></div>
- <svg viewBox="0 0 100 70"><rect x="10" y="6" width="22" height="22" rx="4"/><rect x="48" y="6" width="22" height="22" rx="4"/><rect x="10" y="42" width="22" height="22" rx="4"/><path d="M48 42h10v10H48zM68 58h8M76 42v10M86 6v10"/></svg><small>Works offline</small></a>
-<a class="slot s5" href="tools/palette.html"><div><span class="tag">Palette</span><p>Pull the main colours out of any image.</p></div>
- <svg viewBox="0 0 100 70"><circle cx="28" cy="30" r="20"/><circle cx="56" cy="30" r="20"/><circle cx="42" cy="48" r="20"/></svg><small>Works offline</small></a>
-</nav>
+<title>opentools: free tools that run in your browser</title><meta name="description" content="Remove backgrounds, download YouTube audio and video, convert images, make QR codes. Free, no sign-up, nothing uploaded.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='7' fill='%235446f5'/%3E%3Ccircle cx='12' cy='12' r='4.5' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css"></head><body>
+<nav class="nav"><a class="logo" href="./"><svg viewBox="0 0 24 24"><rect width="24" height="24" rx="7" fill="#5446f5"/><circle cx="12" cy="12" r="4.5" fill="#fff"/></svg>opentools</a><span class="sp"></span><a class="ext" href="https://github.com/ellisros/opentools">GitHub</a></nav>
+<main class="page">
+<header class="head"><h1>Free tools that run in your browser.</h1><p>Cut out backgrounds, save videos, convert images. No sign-up, no uploads, no watermarks.</p></header>
+<div class="tiles">
+ <a class="tile hero" href="tools/remove-bg.html">
+  <div class="pv"><div class="cut"><div class="chk"></div><div class="scene"></div>
+   <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><defs><linearGradient id="sh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5446f5"/><stop offset="1" stop-color="#2d2391"/></linearGradient><linearGradient id="fc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3c9a8"/><stop offset="1" stop-color="#d99a78"/></linearGradient></defs>
+    <path d="M90 300c6-62 52-92 110-92s104 30 110 92z" fill="url(#sh)"/><rect x="182" y="168" width="36" height="46" rx="14" fill="#d99a78"/><ellipse cx="200" cy="128" rx="52" ry="60" fill="url(#fc)"/><path d="M146 122c-4-46 26-70 58-70 36 0 60 26 52 72-8-22-30-34-56-34-26 0-44 12-54 32z" fill="#2a1d18"/></svg>
+   <span class="badge">Hover to cut out</span></div></div>
+  <div class="tx"><div><h2>Remove background</h2><p>Automatic cut-out, then perfect it with brushes.</p></div><span class="go-ic"><svg viewBox="0 0 16 16"><path d="M4 12L12 4M6 4h6v6"/></svg></span></div></a>
+ <a class="tile" href="tools/yt.html"><div class="pv"><div class="pills"><span class="on">MP4</span><span>MP3</span><span>WebM</span><span>WAV</span><span>M4A</span></div></div>
+  <div class="tx"><div><h2>YouTube download</h2><p>Video or audio, your format.</p></div><span class="go-ic"><svg viewBox="0 0 16 16"><path d="M4 12L12 4M6 4h6v6"/></svg></span></div></a>
+ <a class="tile" href="tools/convert.html"><div class="pv"><div class="files"><div class="file">photo.png<b>4.2 MB</b></div><div class="file new">photo.webp<b>612 KB</b></div></div></div>
+  <div class="tx"><div><h2>Image convert</h2><p>PNG, JPG, WebP. Smaller files.</p></div><span class="go-ic"><svg viewBox="0 0 16 16"><path d="M4 12L12 4M6 4h6v6"/></svg></span></div></a>
+ <a class="tile" href="tools/qr.html"><div class="pv"><div class="qrpv" id="qrpv"></div></div>
+  <div class="tx"><div><h2>QR code</h2><p>Any link or text, PNG or SVG.</p></div><span class="go-ic"><svg viewBox="0 0 16 16"><path d="M4 12L12 4M6 4h6v6"/></svg></span></div></a>
+ <a class="tile" href="tools/palette.html"><div class="pv"><div class="pal"><i style="background:#2a1d18"></i><i style="background:#d99a78"></i><i style="background:#f7a8a0"></i><i style="background:#b7a6f5"></i><i style="background:#5446f5"></i></div></div>
+  <div class="tx"><div><h2>Palette</h2><p>Main colours from any image.</p></div><span class="go-ic"><svg viewBox="0 0 16 16"><path d="M4 12L12 4M6 4h6v6"/></svg></span></div></a>
+ <div class="tile" style="justify-content:center;padding:24px;background:transparent;border-style:dashed"><h2 style="margin-bottom:6px">Private by design</h2><p>Your files are processed on your device and never uploaded. Works on phones too.</p></div>
+</div>
+<footer class="foot"><span>Free and open source.</span><a href="https://github.com/ellisros/opentools">Source on GitHub</a></footer>
+</main>
+<script src="vendor/qrcode.js"></script>
+<script>const q=qrcode(0,'M');q.addData(location.href);q.make();const n=q.getModuleCount();let d='';for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c} ${r}h1v1h-1z`;document.getElementById('qrpv').innerHTML=`<svg viewBox="0 0 ${n} ${n}" shape-rendering="crispEdges"><path d="${d}" fill="#17171c"/></svg>`</script>
 </body></html>
