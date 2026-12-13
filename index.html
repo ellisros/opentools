@@ -1,29 +1,28 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>opentools: free tools that run in your browser</title><meta name="description" content="Remove backgrounds, download YouTube audio and video, convert images, make QR codes. Free, no sign-up, nothing uploaded.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='7' fill='%235446f5'/%3E%3Ccircle cx='12' cy='12' r='4.5' fill='%23fff'/%3E%3C/svg%3E">
+<title>opentools: free little tools for your browser</title><meta name="description" content="Remove backgrounds, download YouTube audio and video, convert images, make QR codes. Free, no sign-up, nothing uploaded.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%23ff5fa2' stroke='%23fffdf7' stroke-width='2'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css"></head><body>
-<nav class="nav"><a class="logo" href="./"><svg viewBox="0 0 24 24"><rect width="24" height="24" rx="7" fill="#5446f5"/><circle cx="12" cy="12" r="4.5" fill="#fff"/></svg>opentools</a><span class="sp"></span><a class="ext" href="https://github.com/ellisros/opentools">GitHub</a></nav>
+<div class="ruler" aria-hidden="true"></div>
+<nav class="nav"><a class="logo" href="./"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#ff5fa2"/><circle cx="12" cy="12" r="4" fill="#fffdf7"/></svg>opentools</a><span class="sp"></span><a class="ext" href="https://github.com/ellisros/opentools">GitHub</a></nav>
 <main class="page">
-<header class="head"><h1>Free tools that run in your browser.</h1><p>Cut out backgrounds, save videos, convert images. No sign-up, no uploads, no watermarks.</p></header>
-<div class="tiles">
- <a class="tile hero" href="tools/remove-bg.html">
-  <div class="pv"><div class="cut"><div class="chk"></div><div class="scene"></div>
-   <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><defs><linearGradient id="sh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5446f5"/><stop offset="1" stop-color="#2d2391"/></linearGradient><linearGradient id="fc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3c9a8"/><stop offset="1" stop-color="#d99a78"/></linearGradient></defs>
-    <path d="M90 300c6-62 52-92 110-92s104 30 110 92z" fill="url(#sh)"/><rect x="182" y="168" width="36" height="46" rx="14" fill="#d99a78"/><ellipse cx="200" cy="128" rx="52" ry="60" fill="url(#fc)"/><path d="M146 122c-4-46 26-70 58-70 36 0 60 26 52 72-8-22-30-34-56-34-26 0-44 12-54 32z" fill="#2a1d18"/></svg>
-   <span class="badge">Hover to cut out</span></div></div>
-  <div class="tx"><div><h2>Remove background</h2><p>Automatic cut-out, then perfect it with brushes.</p></div><span class="go-ic"><svg viewBox="0 0 16 16"><path d="M4 12L12 4M6 4h6v6"/></svg></span></div></a>
- <a class="tile" href="tools/yt.html"><div class="pv"><div class="pills"><span class="on">MP4</span><span>MP3</span><span>WebM</span><span>WAV</span><span>M4A</span></div></div>
-  <div class="tx"><div><h2>YouTube download</h2><p>Video or audio, your format.</p></div><span class="go-ic"><svg viewBox="0 0 16 16"><path d="M4 12L12 4M6 4h6v6"/></svg></span></div></a>
- <a class="tile" href="tools/convert.html"><div class="pv"><div class="files"><div class="file">photo.png<b>4.2 MB</b></div><div class="file new">photo.webp<b>612 KB</b></div></div></div>
-  <div class="tx"><div><h2>Image convert</h2><p>PNG, JPG, WebP. Smaller files.</p></div><span class="go-ic"><svg viewBox="0 0 16 16"><path d="M4 12L12 4M6 4h6v6"/></svg></span></div></a>
- <a class="tile" href="tools/qr.html"><div class="pv"><div class="qrpv" id="qrpv"></div></div>
-  <div class="tx"><div><h2>QR code</h2><p>Any link or text, PNG or SVG.</p></div><span class="go-ic"><svg viewBox="0 0 16 16"><path d="M4 12L12 4M6 4h6v6"/></svg></span></div></a>
- <a class="tile" href="tools/palette.html"><div class="pv"><div class="pal"><i style="background:#2a1d18"></i><i style="background:#d99a78"></i><i style="background:#f7a8a0"></i><i style="background:#b7a6f5"></i><i style="background:#5446f5"></i></div></div>
-  <div class="tx"><div><h2>Palette</h2><p>Main colours from any image.</p></div><span class="go-ic"><svg viewBox="0 0 16 16"><path d="M4 12L12 4M6 4h6v6"/></svg></span></div></a>
- <div class="tile" style="justify-content:center;padding:24px;background:transparent;border-style:dashed"><h2 style="margin-bottom:6px">Private by design</h2><p>Your files are processed on your device and never uploaded. Works on phones too.</p></div>
+<header class="hero"><h1>Free tools.<br>No fuss.</h1><p>Cut out backgrounds, save videos, convert images. It all runs in your browser and nothing gets uploaded.</p></header>
+<div class="sheet">
+ <a class="tool big" href="tools/remove-bg.html" style="--c:var(--lilac);--r:-3deg;--i:0">
+  <span class="art"><svg viewBox="0 0 400 400" aria-hidden="true">
+   <g stroke="#fffdf7" stroke-width="22" stroke-linejoin="round" fill="#fffdf7" style="filter:drop-shadow(0 8px 10px #3a2a7a55)"><path d="M96 400c6-70 50-104 104-104s98 34 104 104z"/><rect x="182" y="250" width="36" height="50" rx="14"/><ellipse cx="200" cy="200" rx="56" ry="64"/><path d="M142 192c-4-50 28-76 62-76 38 0 64 28 56 78-9-24-32-37-60-37-28 0-48 13-58 35z"/></g>
+   <path d="M96 400c6-70 50-104 104-104s98 34 104 104z" fill="#ff5fa2"/><rect x="182" y="250" width="36" height="50" rx="14" fill="#d99a78"/><ellipse cx="200" cy="200" rx="56" ry="64" fill="#f0bd98"/><path d="M142 192c-4-50 28-76 62-76 38 0 64 28 56 78-9-24-32-37-60-37-28 0-48 13-58 35z" fill="#2a1d18"/><circle cx="180" cy="208" r="5" fill="#2a1d18"/><circle cx="220" cy="208" r="5" fill="#2a1d18"/><path d="M184 232q16 12 32 0" stroke="#2a1d18" stroke-width="4" fill="none" stroke-linecap="round"/></svg></span>
+  <span class="tag"><b>Remove background</b><span>Turn any photo into a cut-out sticker. Automatic, then fix it with brushes.</span></span></a>
+ <a class="tool" href="tools/yt.html" style="--c:var(--tan);--r:4deg;--i:1"><span class="art"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="5" fill="#fffdf7"/><path d="M10 9.2l5 2.8-5 2.8z" fill="#10241b"/></svg></span>
+  <span class="tag"><b>YouTube download</b><span>MP4, MP3, WebM, WAV and more.</span></span></a>
+ <a class="tool" href="tools/convert.html" style="--c:var(--sun);--r:-4deg;--i:2"><span class="art" style="border-radius:50%"><span class="glyph">PNG<br>↓<br>WEBP</span></span>
+  <span class="tag"><b>Image convert</b><span>Smaller files, no hidden metadata.</span></span></a>
+ <a class="tool" href="tools/qr.html" style="--c:var(--sky);--r:3deg;--i:3"><span class="art"><span class="qrbox" id="qrpv"></span></span>
+  <span class="tag"><b>QR code</b><span>Any link or text, PNG or SVG.</span></span></a>
+ <a class="tool" href="tools/palette.html" style="--c:var(--pink);--r:-2deg;--i:4"><span class="art" style="border-radius:40% 60% 55% 45%/50% 45% 55% 50%"><span class="dots"><i style="background:#2a1d18"></i><i style="background:#f0bd98"></i><i style="background:#ffd23f"></i><i style="background:#4cc9f0"></i></span></span>
+  <span class="tag"><b>Palette</b><span>Steal the colours from any picture.</span></span></a>
 </div>
-<footer class="foot"><span>Free and open source.</span><a href="https://github.com/ellisros/opentools">Source on GitHub</a></footer>
+<p class="note"><span>Free and open source.</span><span>Your files stay on your device.</span><a href="https://github.com/ellisros/opentools">Source on GitHub</a></p>
 </main>
 <script src="vendor/qrcode.js"></script>
-<script>const q=qrcode(0,'M');q.addData(location.href);q.make();const n=q.getModuleCount();let d='';for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c} ${r}h1v1h-1z`;document.getElementById('qrpv').innerHTML=`<svg viewBox="0 0 ${n} ${n}" shape-rendering="crispEdges"><path d="${d}" fill="#17171c"/></svg>`</script>
+<script>const q=qrcode(0,'M');q.addData(location.href);q.make();const n=q.getModuleCount();let d='';for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c} ${r}h1v1h-1z`;document.getElementById('qrpv').innerHTML=`<svg viewBox="0 0 ${n} ${n}" shape-rendering="crispEdges"><path d="${d}" fill="#10241b"/></svg>`</script>
 </body></html>
